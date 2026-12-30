@@ -35,7 +35,7 @@ const far=(a,b)=>{const r=Math.PI/180,[p,q]=a.ll,[s,t]=b.ll;return Math.acos(Mat
 const size=i=>W.c[i].pop10??W.c[i].pop/1e6;
 function near(i){const s=new Set;for(const v of seg.values())if(v.has(i))v.forEach(j=>j!==i&&W.c[j].s&&s.add(j));const a=[...s].sort((x,y)=>size(y)-size(x)).slice(0,5);
   if(a.length<3)a.push(...order.filter(j=>j!==i&&!s.has(j)&&W.c[j].pop10>=1).sort((x,y)=>far(W.c[i],W.c[x])-far(W.c[i],W.c[y])).slice(0,4-a.length));return a}
-const safe=i=>order.filter(j=>W.c[j].s[mode()]===0&&W.c[j].pop10>=1).sort((x,y)=>far(W.c[i],W.c[x])-far(W.c[i],W.c[y]));
+const safe=i=>order.filter(j=>W.c[j].s[mode()]===0).sort((x,y)=>far(W.c[i],W.c[x])-far(W.c[i],W.c[y]));
 let extra=[];
 function compare(i){const ids=[...new Set([i,...near(i),...extra])].sort((a,b)=>W.c[a].s[mode()]-W.c[b].s[mode()]||W.c[a].n.localeCompare(W.c[b].n));
   const add=el('select',{className:'add',ariaLabel:'Add a country to compare',onchange:()=>{extra.push(+add.value);draw()}},el('option',{textContent:'Add a country'}),...every.filter(j=>!ids.includes(j)).map(j=>el('option',{value:j,textContent:W.c[j].n})));
